@@ -1,0 +1,59 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-openvsx-extensions"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "Open VSX extensions subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-openvsx-extensions"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "openvsx.extension/list",
+  "openvsx.extension/get",
+  "openvsx.extension/schema",
+  "health/check",
+]
+subject_kinds = ["openvsx.extension"]
+
+[[env]]
+key = "OPENVSX_API_URL"
+description = "Optional Open VSX API base URL. Defaults to https://open-vsx.org/api."
+required = false
+
+[[env]]
+key = "OPENVSX_QUERY"
+description = "Optional Open VSX search query."
+required = false
+
+[[env]]
+key = "OPENVSX_CATEGORY"
+description = "Optional Open VSX category filter."
+required = false
+
+[[env]]
+key = "OPENVSX_NAMESPACE"
+description = "Optional exact namespace filter applied locally."
+required = false
+
+[[env]]
+key = "OPENVSX_SORT_BY"
+description = "Optional Open VSX search sort field. Defaults to downloadCount."
+required = false
+
+[[env]]
+key = "OPENVSX_SORT_ORDER"
+description = "Optional Open VSX search sort order. Defaults to desc."
+required = false
+
+[[env]]
+key = "OPENVSX_LIMIT"
+description = "Optional maximum extension count from 1 to 500. Defaults to 50."
+required = false
